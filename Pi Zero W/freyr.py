@@ -338,7 +338,6 @@ def get_tank():
             samples.append(response)
         pyb.exit_raw_repl()
     else:
-        logging.error("Pyboard connection not initialized. Cannot read tank sensor data.")
         return temperature
 
     if samples:
