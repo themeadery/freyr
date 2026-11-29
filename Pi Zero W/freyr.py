@@ -635,47 +635,6 @@ def create_graphs():
     else:
         logging.info(f"Success! Width: {result[0]} Height: {result[1]} Extra Info: {result[2]}")
 
-    try:
-        result = rrdtool.graph("/mnt/tmp/pi.png",
-            common_args,
-            "--title", "Pi Temperatures",
-            "--vertical-label", "Celsius",
-            "--right-axis-label", "Fahrenheit",
-            "--right-axis", "1.8:32",
-            "--height", "150",
-            "DEF:pi=./rrd/temperatures.rrd:pi:LAST",
-            "DEF:picow=./rrd/temperatures.rrd:picow:LAST",
-            "DEF:piMax=./rrd/temperatures.rrd:pi:MAX",
-            "DEF:picowMax=./rrd/temperatures.rrd:picow:MAX",
-            "DEF:piMin=./rrd/temperatures.rrd:pi:MIN",
-            "DEF:picowMin=./rrd/temperatures.rrd:picow:MIN",
-            "CDEF:pi-f=pi,1.8,*,32,+",
-            "CDEF:picow-f=picow,1.8,*,32,+",
-            "CDEF:piMax-f=piMax,1.8,*,32,+",
-            "CDEF:piMin-f=piMin,1.8,*,32,+",
-            "CDEF:picowMax-f=picowMax,1.8,*,32,+",
-            "CDEF:picowMin-f=picowMin,1.8,*,32,+",
-            "LINE1:picow#ff0000:Pico W MCU",
-            "GPRINT:picow:LAST:Cur\: %5.2lf °C",
-            "GPRINT:picow-f:LAST: %5.1lf °F",
-            "GPRINT:picowMax:MAX:Max\: %5.2lf °C",
-            "GPRINT:picowMax-f:MAX: %5.1lf °F",
-            "GPRINT:picowMin:MIN:Min\: %5.2lf °C",
-            "GPRINT:picowMin-f:MIN: %5.1lf °F\l",
-            "LINE1:pi#0000ff:Zero W CPU",
-            "GPRINT:pi:LAST:Cur\: %5.2lf °C",
-            "GPRINT:pi-f:LAST: %5.1lf °F",
-            "GPRINT:piMax:MAX:Max\: %5.2lf °C",
-            "GPRINT:piMax-f:MAX: %5.1lf °F",
-            "GPRINT:piMin:MIN:Min\: %5.2lf °C",
-            "GPRINT:piMin-f:MIN: %5.1lf °F\l"
-        )
-    except (rrdtool.ProgrammingError, rrdtool.OperationalError) as err:
-        logging.error(f"Error creating graph: {err}")
-        logging.error(f"Fail! Result: {result}")
-    else:
-        logging.info(f"Success! Width: {result[0]} Height: {result[1]} Extra Info: {result[2]}")
-
     logging.info("Done creating graphs")
 
 # Updates the SQLite database with the provided data
